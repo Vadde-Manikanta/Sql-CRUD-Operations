@@ -1,0 +1,92 @@
+create database Customer(
+FirstName varchar(50),
+LastName varchar(50),
+Age int
+)
+
+--------------------------------------------
+SELECT TOP (1000) [FirstName]
+      ,[LastName]
+      ,[Age]
+  FROM [Customer].[dbo].[Customer]
+-----------------------------------------
+insert into dbo.Customer(
+FirstName,LastName,Age) values ('Manikanta','Vadde',21);
+insert into dbo.Customer(
+FirstName,LastName,Age) values ('Ravi Kumar','Nerusu',22);
+insert into dbo.Customer(
+FirstName,LastName,Age) values ('Tagore','Talluru',25);
+insert into dbo.Customer(
+FirstName,LastName,Age) values ('Lakshmi','Tagore',26);
+insert into dbo.Customer(
+FirstName,LastName,Age) values ('Lakshmi','Talluru',30);
+-----------------------------------------
+select *
+from Customer;
+--------------------------------------------
+select LastName,FirstName
+from Customer;
+-----------------------------------------
+select *
+from Customer
+WHERE FirstName = 'Lakshmi';
+----------------------------------------
+select *
+from Customer
+WHERE FirstName = 'Lakshmi'
+AND LastName = 'Tagore';
+---------------------------------------
+select *
+from Customer
+WHERE FirstName = 'Lakshmi'
+AND LastName like 'Tagore%';
+---------------------------------------
+select *
+from Customer
+WHERE FirstName = 'Lakshmi'
+AND LastName like 'Tagore_';
+--------------------------------------
+UPDATE Customer
+SET Age = 22
+WHERE FirstName = 'Manikanta'
+AND LastName = 'Vadde';
+----------------------------------------
+DELETE dbo.Customer;
+--------------------------------------
+DELETE dbo.Customer
+WHERE LastName Like 'Talluru_';
+-------------------------------------
+ALTER TABLE Customer
+ADD City VARCHAR(50);
+---------------------------------
+UPDATE Customer
+SET City = 'Vijayawada';
+-----------------------------------
+UPDATE Customer
+SET City = 'Gottumukkala'
+WHERE FirstName='Manikanta';
+----------------------------------
+DROP TABLE Customer;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
