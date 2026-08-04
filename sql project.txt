@@ -67,26 +67,99 @@ SET City = 'Gottumukkala'
 WHERE FirstName='Manikanta';
 ----------------------------------
 DROP TABLE Customer;
+---------------------------------
+CREATE TABLE Customer(
+	Id INT primary key Identity(1,1) ,
+	FirstName VARCHAR(50),
+	LastName VARCHAR(50),
+	City VARCHAR(50)
+)
 
+ALTER TABLE Customer
+ADD Age int;
+----------------------------------
+insert into dbo.Customer(
+FirstName,LastName,City,Age) values ('Manikanta','Vadde','Vijayawada',21);
+insert into dbo.Customer(
+FirstName,LastName,City,Age) values ('Ravi Kumar','Nerusu','Gudavalli',22);
+insert into dbo.Customer(
+FirstName,LastName,City,Age) values ('Tagore','Talluru','Guntur',25);
+insert into dbo.Customer(
+FirstName,LastName,City,Age) values ('Lakshmi','Tagore','Nidamanuru',26);
+insert into dbo.Customer(
+FirstName,LastName,City,Age) values ('Lakshmi','Talluru','Enikepadu',30);
+-----------------------------------------------------------
+CREATE TABLE Products(
+Product_id INT PRIMARY KEY IDENTITY(1,1),
+Product_Name VARCHAR(50)
+)
 
+SELECT * FROM Products;
+ALTER TABLE Products
+ADD Price FLOAT;
+INSERT INTO Products(Product_Name,Price) VALUES ('Volleyball',1250.50);
+INSERT INTO Products(Product_Name,Price) VALUES ('Cricket Bat',1500.98);
 
+-----------------------------------------------------------
+CREATE TABLE Orders(
+Order_id int primary key identity(1,1),
+OrderDate datetime,
+Customerid int,
+Productid int
+)
 
+SELECT * FROM Orders;
+SELECT * FROM Products;
+SELECT * FROM Customer;
 
+INSERT INTO Orders (OrderDate,Customerid,Productid)
+VALUES (GETDATE(),2,2)
+INSERT INTO Orders (OrderDate,Customerid,Productid)
+VALUES (GETDATE(),1,1)
+INSERT INTO Orders (OrderDate,Customerid,Productid)
+VALUES (GETDATE(),3,2)
+INSERT INTO Orders (OrderDate,Customerid,Productid)
+VALUES (GETDATE(),4,2)
+INSERT INTO Orders (OrderDate,Customerid,Productid)
+VALUES (GETDATE(),5,3)
+--------------------------------------------------------------
+ALTER TABLE Orders
+ADD FOREIGN KEY (CustomerId) REFERENCES Customer(Id);
 
+ALTER TABLE Orders
+ADD FOREIGN KEY (ProductId) REFERENCES Products(Product_id);
+----------------------------------------------------------
+SELECT * FROM Orders;
+SELECT * FROM Products;
+SELECT * FROM Customer;
 
+SELECT *
+FROM Orders o
+INNER JOIN Products p ON o.Productid=p.Product_id;
 
+SELECT o.*,p.*,c.*
+FROM Orders o
+INNER JOIN Products p ON o.Productid=p.Product_id
+INNER JOIN Customer c ON c.Id=o.Customerid;
 
+SELECT o.OrderDate,p.Product_Name,p.Price,c.*
+FROM Orders o
+INNER JOIN Products p ON o.Productid=p.Product_id
+INNER JOIN Customer c ON c.Id=o.Customerid;
 
+UPDATE Customer
+SET CITY = 'Kanuru'
+WHERE Id=3;
 
+SELECT c.FirstName,p.Product_Name,SUM(p.Price) AS Total
+FROM Orders o
+INNER JOIN Products p ON o.Productid=p.Product_id
+INNER JOIN Customer c ON c.Id=o.Customerid
+GROUP BY c.FirstName,p.Product_Name;
 
-
-
-
-
-
-
-
-
-
-
-
+SELECT c.FirstName,SUM(p.Price) AS Total,AVG(p.Price) AS Average
+FROM Orders o
+INNER JOIN Products p ON o.Productid=p.Product_id
+INNER JOIN Customer c ON c.Id=o.Customerid
+GROUP BY c.FirstName;
+----------------------------------------------------------------------
